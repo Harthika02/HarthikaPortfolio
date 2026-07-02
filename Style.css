@@ -1,0 +1,251 @@
+:root{
+    --bg: #f6f7fa;
+    --panel: #ffffff;
+    --ink: #12131a;
+    --sub: #5b6472;
+    --line: #e3e6ec;
+    --accent: #3454d1;      /* primary — blue-violet */
+    --accent-ink: #22308f;
+    --accent-soft: #eaeeff;
+    --code: #0e7490;        /* secondary — teal, used sparingly */
+    --font-display: "Sora", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Faint grid-paper texture — nod to CSS Grid / pixel-perfect UI work */
+  .grid-texture{
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{ max-width: 980px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(246,247,250,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  nav .logo{
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--accent-ink);
+  }
+  nav .logo span{ color: var(--code); }
+  nav ul{
+    list-style: none; display: flex; gap: 22px; margin: 0; padding: 0;
+  }
+  nav a{
+    text-decoration: none; font-size: 13.5px; font-weight: 500; color: var(--sub);
+    transition: color .15s ease;
+  }
+  nav a:hover{ color: var(--accent); }
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    padding: 84px 0 60px;
+    border-bottom: 1px solid var(--line);
+  }
+  header.hero .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--code);
+    letter-spacing: 0.4px;
+    margin-bottom: 14px;
+  }
+  header.hero h1{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.08;
+    margin: 0 0 14px;
+    letter-spacing: -0.5px;
+  }
+  header.hero h1 em{
+    font-style: normal;
+    color: var(--accent);
+  }
+  header.hero p.role{
+    font-size: 17px;
+    color: var(--sub);
+    max-width: 560px;
+    line-height: 1.6;
+    margin: 0 0 26px;
+  }
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 760px){
+    .hero-grid{ grid-template-columns: 1fr; }
+  }
+
+  .contact-row{
+    display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 28px;
+  }
+  .contact-row a, .contact-row span{
+    font-size: 13px; color: var(--sub);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .contact-row a:hover{ color: var(--accent); }
+
+  .cta-row{ display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn{
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 11px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn-primary{ background: var(--accent); color: #fff; }
+  .btn-primary:hover{ transform: translateY(-1px); box-shadow: 0 6px 16px rgba(52,84,209,0.28); }
+  .btn-ghost{ background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn-ghost:hover{ border-color: var(--accent); color: var(--accent); }
+
+  /* Signature: code-card echoing a JS object, grounded in her actual stack */
+  .code-card{
+    background: #0f1420;
+    border-radius: 10px;
+    padding: 22px 22px 20px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: #cdd6f4;
+    box-shadow: 0 12px 30px rgba(15,20,32,0.25);
+  }
+  .code-card .dots{ display:flex; gap:6px; margin-bottom: 14px; }
+  .code-card .dots span{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .code-card .dots span:nth-child(1){ background:#ff5f56; }
+  .code-card .dots span:nth-child(2){ background:#ffbd2e; }
+  .code-card .dots span:nth-child(3){ background:#27c93f; }
+  .code-card .kw{ color:#c792ea; }
+  .code-card .key{ color:#82aaff; }
+  .code-card .str{ color:#c3e88d; }
+  .code-card .com{ color:#5b6472; }
+
+  /* ---------- Sections ---------- */
+  section{ padding: 56px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom: none; }
+
+  .section-head{
+    display: flex; align-items: baseline; gap: 12px; margin-bottom: 26px;
+  }
+  .section-head .num{
+    font-family: var(--font-mono); font-size: 12px; color: var(--code);
+  }
+  .section-head h2{
+    font-family: var(--font-display); font-weight: 700; font-size: 22px; margin: 0;
+    letter-spacing: -0.2px;
+  }
+
+  p.lede{ font-size: 15px; line-height: 1.75; color: var(--sub); max-width: 720px; }
+
+  /* Skills */
+  .skills-grid{
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 32px;
+  }
+  @media (max-width: 640px){ .skills-grid{ grid-template-columns: 1fr; } }
+  .skill-card .cat{
+    font-family: var(--font-mono); font-size: 12px; color: var(--accent-ink);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
+  }
+  .chip-row{ display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip{
+    font-size: 12.5px; background: var(--accent-soft); color: var(--accent-ink);
+    padding: 5px 11px; border-radius: 100px; font-weight: 500;
+  }
+
+  /* Expertise list */
+  ul.plain{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ul.plain li{
+    font-size: 14.5px; line-height: 1.55; color: var(--ink);
+    padding-left: 22px; position: relative;
+  }
+  ul.plain li::before{
+    content: "→";
+    position: absolute; left: 0; color: var(--accent); font-weight: 600;
+  }
+
+  /* Project types */
+  .project-grid{
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  @media (max-width: 640px){ .project-grid{ grid-template-columns: 1fr; } }
+  .project-card{
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .project-card h3{
+    font-family: var(--font-display); font-size: 14.5px; margin: 0 0 8px; color: var(--accent-ink);
+  }
+  .project-card p{ margin: 0; font-size: 13px; color: var(--sub); line-height: 1.6; }
+
+  /* Education / certifications */
+  .edu-card{
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 20px 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .edu-card .degree{ font-weight: 700; font-size: 15px; }
+  .edu-card .school{ font-size: 13px; color: var(--sub); margin-top: 4px; }
+  .edu-card .years{ font-family: var(--font-mono); font-size: 12.5px; color: var(--code); }
+
+  .cert-grid{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .cert-grid .chip{ background: #fff; border: 1px solid var(--line); color: var(--ink); }
+
+  /* Achievements */
+  .ach-grid{ display: grid; gap: 14px; }
+  .ach-card{
+    display: flex; gap: 14px; align-items: flex-start;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+  }
+  .ach-card .mark{
+    font-family: var(--font-mono); color: var(--code); font-weight: 600; font-size: 13px;
+  }
+  .ach-card p{ margin: 0; font-size: 13.5px; color: var(--ink); line-height: 1.55; }
+
+  /* Soft skills */
+  .soft-row{ display: flex; flex-wrap: wrap; gap: 10px; }
+  .soft-row .chip{ background: var(--accent-soft); }
+
+  /* Footer / contact */
+  footer{ padding: 56px 0 70px; }
+  footer h2{
+    font-family: var(--font-display); font-weight: 800; font-size: 30px; margin: 0 0 12px;
+  }
+  footer p{ color: var(--sub); font-size: 14.5px; margin: 0 0 22px; max-width: 480px; }
+  footer .contact-row a{ font-size: 14px; }
+  footer .foot-note{
+    margin-top: 46px; font-size: 12px; color: var(--sub); font-family: var(--font-mono);
+  }
+
+  @media print{
+    nav{ display:none; }
+    .grid-texture{ background: none; }
+  }
